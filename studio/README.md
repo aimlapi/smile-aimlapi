@@ -1011,6 +1011,33 @@ per month** plus a $10 onboarding bonus.
 > tag defined today is `web-search`. Omit the field to always advertise the
 > server's tools.
 
+#### AI/ML API MCP server
+
+[AI/ML API](https://aimlapi.com/) provides an official hosted MCP server
+(streamable HTTP, nothing to install) with web search, crawling and page
+extraction, document parsing with OCR, social media and SEO data, plus chat,
+image, video, speech and embedding models in the same connector. The bundled
+`$SMILE_HOME/conf/mcp.json` lists it **disabled**, so Studio does not connect to
+it until you opt in:
+
+```json
+{
+  "servers": {
+    "aimlapi": {
+      "type": "streamable-http",
+      "url": "https://mcp.aimlapi.com/mcp",
+      "disabled": true
+    }
+  }
+}
+```
+
+To enable it, remove `"disabled": true` from that entry. Sign in with OAuth, or
+pass an API key from the [AI/ML API dashboard](https://aimlapi.com/app/keys) as
+an `Authorization: Bearer …` header. Model lookups and account checks are free;
+generation, chat and tool runs are billed pay-as-you-go to your AI/ML API
+account. See the [MCP quickstart](https://docs.aimlapi.com/quickstart/mcp).
+
 ### 14.2 Per-agent MCP scoping
 
 By default every connected server's tools are advertised to every agent. When

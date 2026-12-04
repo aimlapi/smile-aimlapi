@@ -5,6 +5,11 @@
       "url": "https://mcp.exa.ai/mcp",
       "x-smile-provides": ["web-search"]
     },
+    "aimlapi": {
+      "type": "streamable-http",
+      "url": "https://mcp.aimlapi.com/mcp",
+      "disabled": true
+    },
     "chrome-devtools": {
       "type": "stdio",
       "command": "npx",
